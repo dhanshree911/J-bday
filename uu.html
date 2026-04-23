@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>its ur bdayyyayayayyy | Jigisha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            background: black;
+        }
+
+        /* Particle background */
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ff99cc;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: floatParticle 8s infinite ease-in-out;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Screens */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+            background: black;
+            overflow-y: auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Black screen tap area */
+        .tap-area {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .tap-text {
+            color: #ff3366;
+            font-size: 1.2rem;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Explosion effects */
+        .explosion-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ff6680;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 200;
+            animation: explodeAnim 0.8s ease-out forwards;
+        }
+        @keyframes explodeAnim {
+            0% { transform: scale(0) translate(0, 0); opacity: 1; }
+            100% { transform: scale(2) translate(var(--x, 0), var(--y, 0)); opacity: 0; }
+        }
+
+        .balloon {
+            position: fixed;
+            width: 40px;
+            height: 55px;
+            background: radial-gradient(circle at 30% 30%, #ff88aa, #ff4466);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 200;
+            animation: floatUp 4s ease-out forwards;
+        }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: #888;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Birthday page */
+        .birthday-screen {
+            background: linear-gradient(145deg, #ffb6d1 0%, #ff85b3 100%);
+            justify-content: flex-start;
+            padding: 30px 20px;
+        }
+
+        /* Typing effect */
+        .typed-message {
+            font-size: 1.2rem;
+            max-width: 90%;
+            margin: 15px auto;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 22px;
+            border-radius: 48px;
+            backdrop-filter: blur(5px);
+            line-height: 1.5;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            min-height: 280px;
+            white-space: pre-line;
+        }
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background: white;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Cake container */
+        .cake-container {
+            position: relative;
+            z-index: 2;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Sparkles around cake */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffdd99;
+            border-radius: 50%;
+            animation: sparkleAnim 1.5s infinite;
+        }
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Decorated Cake */
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 110px;
+            background: linear-gradient(180deg, #f5c2a0 0%, #e8a878 100%);
+            border-radius: 20px 20px 12px 12px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            box-shadow: 0 8px 0 #c47a4a;
+        }
+        .cake.wobble {
+            animation: wobble 0.2s ease-in-out 0s 2;
+        }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+        }
+
+        /* Rainbow stripes */
+        .cake-stripe {
+            position: absolute;
+            height: 100%;
+            width: 14.28%;
+            top: 0;
+        }
+        .stripe1 { left: 0%; background: #ff6b6b; border-radius: 20px 0 0 12px; }
+        .stripe2 { left: 14.28%; background: #ff9f4a; }
+        .stripe3 { left: 28.56%; background: #ffee66; }
+        .stripe4 { left: 42.84%; background: #6bff6b; }
+        .stripe5 { left: 57.12%; background: #6bcfff; }
+        .stripe6 { left: 71.4%; background: #9f6bff; }
+        .stripe7 { left: 85.68%; background: #ff6bcf; border-radius: 0 20px 12px 0; }
+
+        /* Dripping icing */
+        .drip {
+            position: absolute;
+            top: -15px;
+            width: 100%;
+            height: 25px;
+            background: #ffb3d9;
+            border-radius: 20px 20px 0 0;
+        }
+        .drip::before, .drip::after, .drip span {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            width: 18px;
+            height: 18px;
+            background: #ffb3d9;
+            border-radius: 0 0 50% 50%;
+        }
+        .drip::before { left: 20px; }
+        .drip::after { left: 80px; }
+        .drip span { left: 140px; }
+
+        /* Sprinkles */
+        .sprinkle {
+            position: absolute;
+            width: 4px;
+            height: 10px;
+            background: #ff6666;
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+
+        /* Gold plate */
+        .plate {
+            position: absolute;
+            bottom: -15px;
+            left: -15px;
+            width: 230px;
+            height: 25px;
+            background: radial-gradient(ellipse, #f4c542, #d4a025);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        /* Candle with heart flame */
+        .candle {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 50px;
+            background: linear-gradient(90deg, #fff0e0, #ffe0c0);
+            border-radius: 8px 8px 4px 4px;
+        }
+        .wick {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 10px;
+            background: #5a3e2b;
+        }
+        .heart-flame {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #ff6622;
+            clip-path: path("M10,0 C10,0 20,10 10,20 C0,10 10,0 10,0 Z");
+            animation: flickerHeart 0.2s infinite alternate;
+            filter: blur(1px);
+        }
+        @keyframes flickerHeart {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; background: #ff8844; }
+            100% { transform: translateX(-50%) scale(1.12); opacity: 1; background: #ff4422; }
+        }
+
+        .blown-text {
+            margin-top: 65px;
+            font-size: 1rem;
+            background: #ffeef4;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: #b13e6b;
+        }
+
+        .shake-hint {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            background: #ffeef4;
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 50px;
+            color: #b13e6b;
+        }
+
+        /* Confetti (no emojis) */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 12px;
+            background: #ff6680;
+            pointer-events: none;
+            z-index: 1000;
+            animation: confettiFall 2s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Game section */
+        .game-container {
+            text-align: center;
+            width: 100%;
+        }
+        canvas {
+            background: #1a0a12;
+            border-radius: 20px;
+            display: block;
+            margin: 10px auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .game-score {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .game-instruction {
+            font-size: 0.8rem;
+            color: #ffccdd;
+            margin-top: 10px;
+        }
+        .restart-btn {
+            font-family: 'Arial Black', sans-serif;
+            background: #ff66a5;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .date-stamp {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: #fff0f5;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+<div id="particleBg" class="particle-bg"></div>
+
+<!-- Screen 1: Black screen tap -->
+<div id="screen1" class="screen">
+    <div class="tap-area" id="tapArea">
+        <div class="tap-text">✨ tap anywhere ✨</div>
+    </div>
+</div>
+
+<!-- Screen 2: Birthday page -->
+<div id="screen2" class="screen birthday-screen hidden">
+    <div style="width:100%; max-width:500px; text-align:center;">
+        <div style="font-size:2rem; color:white; text-shadow:3px 3px 0 #b13e6b; margin-bottom:15px;">HAPPY BIRTHDAY JIGISHA</div>
+        <div id="typedMessage" class="typed-message"></div>
+        
+        <div class="cake-container" id="cakeContainer">
+            <div class="cake" id="cake">
+                <div class="drip"><span></span></div>
+                <div class="stripe1 cake-stripe"></div>
+                <div class="stripe2 cake-stripe"></div>
+                <div class="stripe3 cake-stripe"></div>
+                <div class="stripe4 cake-stripe"></div>
+                <div class="stripe5 cake-stripe"></div>
+                <div class="stripe6 cake-stripe"></div>
+                <div class="stripe7 cake-stripe"></div>
+                <div class="sprinkle" style="top:30px; left:30px;"></div>
+                <div class="sprinkle" style="top:50px; left:80px; background:#ffcc44;"></div>
+                <div class="sprinkle" style="top:20px; left:150px; background:#66ff66;"></div>
+                <div class="sprinkle" style="top:70px; left:170px;"></div>
+                <div class="plate"></div>
+                <div class="candle" id="candleObj">
+                    <div class="wick"></div>
+                    <div class="heart-flame" id="flameHeart"></div>
+                </div>
+            </div>
+            <div id="blownMessage" class="blown-text hidden">happyyyyyy bdayyyyyy</div>
+            <div id="shakeHint1" class="shake-hint"> shake your phone to blow out the candle</div>
+        </div>
+        
+        <div id="nextShakeHint" class="shake-hint hidden"> shake the phone for the nxt banger </div>
+    </div>
+</div>
+
+<!-- Screen 3: Game -->
+<div id="screen3" class="screen birthday-screen hidden">
+    <div class="game-container">
+        <div class="game-score" id="gameScore">Score: 0 / 10</div>
+        <canvas id="gameCanvas" width="350" height="450"></canvas>
+        <div class="game-instruction" id="gameInstruction">🎮 move mouse left/right to catch the covers</div>
+        <div id="gameWinMessage" style="color:white; margin-top:15px; font-size:1.2rem;"></div>
+        <button id="restartGameBtn" class="restart-btn hidden">🔄 play again</button>
+        <div class="date-stamp">made for you — june 2026</div>
+    </div>
+</div>
+
+<script>
+    // ========== PARTICLE BACKGROUND ==========
+    function createParticles() {
+        const container = document.getElementById('particleBg');
+        for (let i = 0; i < 80; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 8 + 's';
+            p.style.animationDuration = 5 + Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+
+    // ========== SCREEN MANAGEMENT ==========
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    const screen3 = document.getElementById('screen3');
+    const tapArea = document.getElementById('tapArea');
+
+    let explosionDone = false;
+
+    function createExplosion(x, y) {
+        for (let i = 0; i < 60; i++) {
+            const p = document.createElement('div');
+            p.className = 'explosion-particle';
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 50 + Math.random() * 100;
+            p.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+            p.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.background = `hsl(${Math.random() * 60 + 330}, 100%, 60%)`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 800);
+        }
+        
+        for (let i = 0; i < 12; i++) {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = (x - 50 + Math.random() * 100) + 'px';
+            balloon.style.top = (y + Math.random() * 100) + 'px';
+            balloon.style.background = `radial-gradient(circle at 30% 30%, hsl(${Math.random() * 60 + 300}, 80%, 70%), hsl(${Math.random() * 60 + 300}, 80%, 50%))`;
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 4000);
+        }
+        
+        const hbdText = document.createElement('div');
+        hbdText.innerText = 'HAPPY BIRTHDAY';
+        hbdText.style.position = 'fixed';
+        hbdText.style.top = '50%';
+        hbdText.style.left = '50%';
+        hbdText.style.transform = 'translate(-50%, -50%)';
+        hbdText.style.fontSize = '3rem';
+        hbdText.style.color = '#ff3366';
+        hbdText.style.fontFamily = "'Arial Black', sans-serif";
+        hbdText.style.textShadow = '3px 3px 0 white';
+        hbdText.style.zIndex = '300';
+        hbdText.style.animation = 'pulse 0.5s 3';
+        hbdText.style.whiteSpace = 'nowrap';
+        document.body.appendChild(hbdText);
+        setTimeout(() => hbdText.remove(), 2000);
+    }
+
+    tapArea.addEventListener('click', (e) => {
+        if (explosionDone) return;
+        explosionDone = true;
+        const rect = e.target.getBoundingClientRect();
+        const x = e.clientX;
+        const y = e.clientY;
+        createExplosion(x, y);
+        
+        setTimeout(() => {
+            screen1.classList.add('hidden');
+            screen2.classList.remove('hidden');
+            startTypingEffect();
+        }, 1500);
+    });
+
+    // ========== TYPING EFFECT ==========
+    const fullMessage = `happiestt bdayyyyy jigiiii\n\n`
+        + `you're the sweetest person i've ever met\n`
+        + `you're my fave ilysmmmmm\n\n`
+        + `whatever u ever thought of, u are more capable than that\n`
+        + `i believe in you\n\n`
+        + ` you're not the sun. You're softer\n`
+        + `The kind of light that finds the cracks no one else sees\n`
+        + `and fills them until even the shadows forget they were ever cold `;
+
+    let typedIndex = 0;
+    let typingInterval = null;
+
+    function startTypingEffect() {
+        const container = document.getElementById('typedMessage');
+        container.innerHTML = '';
+        typedIndex = 0;
+        if (typingInterval) clearInterval(typingInterval);
+        typingInterval = setInterval(() => {
+            if (typedIndex < fullMessage.length) {
+                container.innerHTML += fullMessage.charAt(typedIndex);
+                typedIndex++;
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                clearInterval(typingInterval);
+                container.innerHTML += '<span class="cursor"></span>';
+            }
+        }, 35);
+    }
+
+    // ========== CAKE INTERACTIONS ==========
+    const cakeDiv = document.getElementById('cake');
+    const flameHeart = document.getElementById('flameHeart');
+    const blownMessageDiv = document.getElementById('blownMessage');
+    const shakeHint1 = document.getElementById('shakeHint1');
+    const nextShakeHint = document.getElementById('nextShakeHint');
+    
+    let candleBlown = false;
+    let gameUnlocked = false;
+
+    cakeDiv.addEventListener('click', () => {
+        cakeDiv.classList.add('wobble');
+        setTimeout(() => cakeDiv.classList.remove('wobble'), 400);
+        
+        // Take a slice effect
+        const slice = document.createElement('div');
+        slice.innerText = '🍰';
+        slice.style.position = 'fixed';
+        slice.style.fontSize = '2rem';
+        slice.style.left = '50%';
+        slice.style.top = '50%';
+        slice.style.pointerEvents = 'none';
+        slice.style.zIndex = '1000';
+        slice.style.transition = 'all 0.5s ease';
+        document.body.appendChild(slice);
+        
+        document.addEventListener('mousemove', function onMove(e) {
+            slice.style.left = e.clientX + 'px';
+            slice.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                slice.remove();
+                document.removeEventListener('mousemove', onMove);
+            }, 500);
+        });
+    });
+
+    // Sparkles around cake
+    function createSparkles() {
+        const container = document.getElementById('cakeContainer');
+        for (let i = 0; i < 20; i++) {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.left = (Math.random() * 250 - 50) + 'px';
+            s.style.top = (Math.random() * 150 - 30) + 'px';
+            s.style.animationDelay = Math.random() * 2 + 's';
+            container.appendChild(s);
+        }
+    }
+    createSparkles();
+
+    // ========== SHAKE DETECTION & CANDLE ==========
+    let lastShake = 0;
+    let blowTriggered = false;
+    let secondShakeTriggered = false;
+
+    function blowCandle() {
+        if (blowTriggered) return;
+        blowTriggered = true;
+        candleBlown = true;
+        if (flameHeart) {
+            flameHeart.style.opacity = '0';
+            flameHeart.style.animation = 'none';
+            flameHeart.style.transform = 'translateX(-50%) scale(0)';
+        }
+        blownMessageDiv.classList.remove('hidden');
+        shakeHint1.innerText = ' candle blown! ';
+        
+        // Confetti (no emojis)
+        for (let i = 0; i < 80; i++) {
+            const conf = document.createElement('div');
+            conf.className = 'confetti-piece';
+            conf.style.left = Math.random() * window.innerWidth + 'px';
+            conf.style.top = '-10px';
+            conf.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            conf.style.width = (4 + Math.random() * 6) + 'px';
+            conf.style.height = (6 + Math.random() * 10) + 'px';
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 2000);
+        }
+        
+        setTimeout(() => {
+            shakeHint1.classList.add('hidden');
+            nextShakeHint.classList.remove('hidden');
+        }, 1500);
+    }
+
+    function unlockGame() {
+        if (secondShakeTriggered) return;
+        secondShakeTriggered = true;
+        nextShakeHint.innerText = ' loading game... ';
+        setTimeout(() => {
+            screen2.classList.add('hidden');
+            screen3.classList.remove('hidden');
+            initGame();
+        }, 800);
+    }
+
+    if (window.DeviceMotionEvent) {
+        window.addEventListener('devicemotion', (e) => {
+            if (screen2.classList.contains('hidden')) return;
+            if (!explosionDone) return;
+            const acc = e.accelerationIncludingGravity;
+            if (!acc) return;
+            const mag = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+            const now = Date.now();
+            if (mag > 35 && (now - lastShake) > 600) {
+                lastShake = now;
+                if (!candleBlown) {
+                    blowCandle();
+                } else if (candleBlown && !secondShakeTriggered && !screen3.classList.contains('hidden') === false) {
+                    unlockGame();
+                }
+            }
+        });
+    } else {
+        shakeHint1.innerText = 'tap flame to blow (shake not supported)';
+        if (flameHeart) flameHeart.addEventListener('click', () => blowCandle());
+    }
+
+    // ========== ARCTIC MONKEYS CATCHER GAME ==========
+    let gameCanvas, ctx;
+    let gameRunning = false;
+    let score = 0;
+    let paddleX = 175;
+    let fallingItems = [];
+    let animationId = null;
+    let gameWinFlag = false;
+
+    // Placeholder images - user replaces with real AM covers
+    const coverImages = [
+        'am1.jpg', 'am2.jpg', 'am3.jpg', 'am4.jpg'
+    ];
+    let loadedImages = [];
+    let imagesLoaded = false;
+
+    function preloadImages() {
+        let loaded = 0;
+        for (let i = 0; i < coverImages.length; i++) {
+            const img = new Image();
+            img.src = coverImages[i];
+            img.onload = () => {
+                loaded++;
+                if (loaded === coverImages.length) imagesLoaded = true;
+            };
+            img.onerror = () => {
+                console.warn(`Image ${coverImages[i]} not found, using colored fallback`);
+                loaded++;
+                if (loaded === coverImages.length) imagesLoaded = true;
+            };
+            loadedImages.push(img);
+        }
+    }
+
+    function initGame() {
+        gameCanvas = document.getElementById('gameCanvas');
+        ctx = gameCanvas.getContext('2d');
+        preloadImages();
+        resetGame();
+        gameRunning = true;
+        gameLoop();
+        
+        gameCanvas.addEventListener('mousemove', (e) => {
+            const rect = gameCanvas.getBoundingClientRect();
+            let mouseX = e.clientX - rect.left;
+            if (mouseX < 10) mouseX = 10;
+            if (mouseX > gameCanvas.width - 60) mouseX = gameCanvas.width - 60;
+            paddleX = mouseX;
+        });
+        
+        gameCanvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const rect = gameCanvas.getBoundingClientRect();
+            let touchX = e.touches[0].clientX - rect.left;
+            if (touchX < 10) touchX = 10;
+            if (touchX > gameCanvas.width - 60) touchX = gameCanvas.width - 60;
+            paddleX = touchX;
+        });
+    }
+
+    function resetGame() {
+        score = 0;
+        fallingItems = [];
+        gameWinFlag = false;
+        document.getElementById('gameScore').innerText = 'Score: 0 / 10';
+        document.getElementById('gameWinMessage').innerHTML = '';
+        document.getElementById('restartGameBtn').classList.add('hidden');
+        document.getElementById('gameInstruction').innerText = '🎮 move mouse left/right to catch the covers';
+        spawnItem();
+    }
+
+    function spawnItem() {
+        if (!gameRunning || gameWinFlag) return;
+        const x = Math.random() * (gameCanvas.width - 40);
+        fallingItems.push({
+            x: x,
+            y: 0,
+            width: 45,
+            height: 45,
+            imgIndex: Math.floor(Math.random() * loadedImages.length)
+        });
+        const delay = Math.max(600, 1200 - score * 40);
+        setTimeout(() => { if (gameRunning && !gameWinFlag) spawnItem(); }, delay);
+    }
+
+    function gameLoop() {
+        if (!gameRunning) return;
+        ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+        
+        // Draw paddle
+        ctx.fillStyle = '#ff66a5';
+        ctx.shadowBlur = 8;
+        ctx.fillRect(paddleX, gameCanvas.height - 40, 70, 15);
+        ctx.shadowBlur = 0;
+        
+        // Update and draw falling items
+        for (let i = 0; i < fallingItems.length; i++) {
+            const item = fallingItems[i];
+            item.y += 3.5;
+            
+            // Check catch
+            if (item.y + item.height > gameCanvas.height - 40 && 
+                item.x + item.width > paddleX && 
+                item.x < paddleX + 70 && 
+                !gameWinFlag) {
+                score++;
+                document.getElementById('gameScore').innerText = `Score: ${score} / 10`;
+                fallingItems.splice(i,1);
+                i--;
+                if (score >= 10) {
+                    gameWin();
+                }
+                continue;
+            }
+            
+            // Draw item
+            if (loadedImages[item.imgIndex] && loadedImages[item.imgIndex].complete && loadedImages[item.imgIndex].naturalWidth > 0) {
+                ctx.drawImage(loadedImages[item.imgIndex], item.x, item.y, item.width, item.height);
+            } else {
+                ctx.fillStyle = '#ff88bb';
+                ctx.fillRect(item.x, item.y, item.width, item.height);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 12px Arial';
+                ctx.fillText('AM', item.x+15, item.y+28);
+            }
+            
+            // Remove if below
+            if (item.y > gameCanvas.height) {
+                fallingItems.splice(i,1);
+                i--;
+            }
+        }
+        
+        if (!gameWinFlag) animationId = requestAnimationFrame(gameLoop);
+    }
+
+    function gameWin() {
+        gameRunning = false;
+        gameWinFlag = true;
+        cancelAnimationFrame(animationId);
+        document.getElementById('gameWinMessage').innerHTML = ' less gooo gurlll, you caught all the love i tried to send your way, never stop being you ';
+        document.getElementById('restartGameBtn').classList.remove('hidden');
+        document.getElementById('gameInstruction').innerHTML = ' YOU DID IT! ';
+    }
+
+    document.getElementById('restartGameBtn').addEventListener('click', () => {
+        gameRunning = false;
+        cancelAnimationFrame(animationId);
+        resetGame();
+        gameRunning = true;
+        gameWinFlag = false;
+        gameLoop();
+        document.getElementById('restartGameBtn').classList.add('hidden');
+    });
+
+    spawnItem();
+</script>
+</body>
+</html>
